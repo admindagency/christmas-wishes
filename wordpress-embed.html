@@ -1,0 +1,24 @@
+<!-- Admind Christmas card: paste into a "Custom HTML" block. If the card lives at another address, change the iframe src (keep ?embed=1). -->
+<div class="xmas-card-wrap" style="position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:#EDD8C1">
+  <iframe id="xmas-card" src="https://evajdaa.github.io/christmas-wishes/?embed=1" title="Christmas Wishes"
+          allow="autoplay; fullscreen; accelerometer; gyroscope" allowfullscreen
+          style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
+</div>
+<script>
+(function(){
+  var frame=document.getElementById('xmas-card'), ORIGIN=new URL(frame.src).origin;
+  function headerH(){var h=document.querySelector('header');
+    return h&&getComputedStyle(h).position==='fixed'?h.getBoundingClientRect().bottom:0;}
+  function sendTop(){frame.contentWindow&&frame.contentWindow.postMessage({type:'xmas-card-host',top:headerH()},ORIGIN);}
+  window.addEventListener('message',function(e){
+    if(e.origin!==ORIGIN||!e.data||e.data.type!=='xmas-card')return;
+    if(e.data.ready)sendTop();
+    if(typeof e.data.scroll==='number'){                       // the card hands the scroll on to the page
+      var l=window.lenis;
+      if(l&&typeof l.scrollTo==='function')l.scrollTo((l.targetScroll||window.scrollY)+e.data.scroll);
+      else window.scrollBy(0,e.data.scroll);
+    }
+  });
+  window.addEventListener('resize',sendTop);frame.addEventListener('load',sendTop);
+})();
+</script>
