@@ -40,7 +40,7 @@ body{cursor:pointer}
   font:600 13px/1 var(--ui,inherit);letter-spacing:.2em;text-transform:uppercase;color:rgba(63,20,17,.78);transition:color .6s ease,opacity .4s ease}
 .snd.light{color:rgba(237,216,193,.85)}
 .logo{position:fixed;z-index:7;pointer-events:none;top:calc(4.5vh + env(safe-area-inset-top,0px));left:calc(5.6vw + env(safe-area-inset-left,0px));
-  width:clamp(78px,8.2vw,150px);height:auto;display:block;color:#000;transition:color .6s ease}
+  width:clamp(78px,8.2vw,150px);height:auto;display:block;color:#000;transition:color .6s ease;pointer-events:auto;cursor:pointer}
 .logo.light{color:rgba(237,216,193,.92)}
 .embed .logo{display:none}
 .embed .snd{top:calc(var(--embedTop,0px) + 2.5vh)}
@@ -93,7 +93,7 @@ html,body{overscroll-behavior:none;touch-action:none}
  </g>
  <g id="t3g" style="opacity:0"><g id="t3z"><g id="t3c"><g filter="url(#f3)" id="t3"></g></g></g></g>
 </svg>
-<svg class="logo" id="logo" viewBox="0 0 955.5 202.7" role="img" aria-label="Admind"><g fill="currentColor"><g>
+<a href="https://admindagency.com" target="_top"><svg class="logo" id="logo" viewBox="0 0 955.5 202.7" role="img" aria-label="Admind"><g fill="currentColor"><g>
       <rect fill="#ff523d" x="830.8" y="187.1" width="124.7" height="15.6"/>
       <g>
         <path d="M47,134.2l-12.5,37.4H0L55,9.6h43.9l57.6,161.9h-36.9l-13.4-37.4h-59.2ZM98.7,105.5c-11.5-34.3-18.8-56.2-22.8-70.7h-.2c-4,16-12,41.4-21.2,70.7h44.2Z"/>
@@ -103,7 +103,7 @@ html,body{overscroll-behavior:none;touch-action:none}
         <path d="M567,80.6c0-10.3,0-21.6-.2-30.8h32.7c.7,3.3,1.2,11.8,1.4,15.5,4-7.5,13.9-18.3,35.2-18.3s40.2,16.7,40.2,47.2v77.3h-33.6v-73.6c0-13.9-4.5-23.7-19.5-23.7s-22.3,8-22.3,29.6v67.7h-33.8v-90.9Z"/>
         <path d="M815,0v138.2c0,11,0,22.3.2,33.4h-32.2c-.7-3.8-1.4-9.9-1.6-12.7-5.9,9.6-16.5,15.5-34.5,15.5-30.8,0-50.3-24.7-50.3-62.7s20.7-64.6,55.2-64.6,27,6.3,29.6,11.8V0h33.6ZM756.9,147.3c23,0,25.9-19.3,25.9-36.7s-3.1-36.7-25.1-36.7-26.6,13.9-26.6,36.9,9.2,36.4,25.8,36.4Z"/>
       </g>
-    </g></g></svg>
+    </g></g></svg></a>
 <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Music"><span class="eq"><i></i><i></i><i></i></span><span id="sndT">Sound on</span></button>
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 <p class="hint" id="hint"><span id="hintT">Click or scroll</span><span class="arr"></span></p>
