@@ -240,7 +240,7 @@ window.SCN=(()=>{
   // the first interaction is a click on the orange shape only; after the burst, scrolling drives everything
   addEventListener('click',e=>{if(e.button!==0)return;
     if(S.state==='idle'){S.state='play1';setHint('',false);}
-    else if(S.scrub&&T>=TEND-.5)replay();});
+    else if(S.scrub&&T>=TEND-.5&&!e.target.closest('a'))replay();});
   addEventListener('wheel',e=>{e.preventDefault();
     const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
     if(toPage(e.deltaY+e.deltaX)){pageScroll(e.deltaY*k);return;}
